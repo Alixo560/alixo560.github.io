@@ -6,103 +6,276 @@
     <link rel="icon" href="new_icon.png" type="image/png">
     <title>作品集 | 黄悦琪</title>
     <style>
+        :root {
+            --bg: #fafafa;
+            --text: #0a0a0a;
+            --muted: #525252;
+            --card: #ffffff;
+            --border: #e5e5e5;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #fafafa;
-            color: #333;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
-            padding: 2rem;
-            max-width: 720px;
-            margin: 0 auto;
         }
-        h1 {
-            font-size: 1.75rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
         }
         .back {
             display: inline-block;
-            margin-bottom: 2rem;
-            color: #666;
+            margin-bottom: 1.5rem;
+            color: var(--muted);
             text-decoration: none;
             font-size: 0.9rem;
         }
-        .back:hover { color: #000; text-decoration: underline; }
+        .back:hover { color: var(--text); text-decoration: underline; }
+        h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.5rem;
+        }
         .intro {
-            color: #666;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
             font-size: 0.95rem;
-            margin-bottom: 2rem;
         }
-        .work-list { list-style: none; }
-        .work-item {
-            border: 1px solid #e5e5e5;
-            background: #fff;
-            padding: 1.25rem 1.5rem;
+        .project {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
             margin-bottom: 1rem;
-            border-radius: 6px;
-            transition: box-shadow 0.2s, border-color 0.2s;
         }
-        .work-item:hover {
-            border-color: #ccc;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-        .work-title {
-            font-size: 1.1rem;
-            font-weight: 500;
-            margin-bottom: 0.35rem;
-        }
-        .work-meta {
-            font-size: 0.85rem;
-            color: #888;
+        .project-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
             margin-bottom: 0.75rem;
         }
-        .work-type {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: #f0f0f0;
-            color: #555;
-            margin-right: 0.5rem;
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
         }
-        .work-type.pdf { background: #e3f2fd; color: #1565c0; }
-        .work-type.img { background: #f3e5f5; color: #7b1fa2; }
-        .work-type.video { background: #e8f5e9; color: #2e7d32; }
-        .work-link {
-            display: inline-block;
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-size: 0.78rem;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .media-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .media-title {
             font-size: 0.9rem;
-            color: #1976d2;
+            color: var(--muted);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .media-body {
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fcfcfc;
+            color: #9b9b9b;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0.75rem;
+        }
+        .media-body img,
+        .media-body video,
+        .media-body iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            object-fit: contain;
+            border: 0;
+            display: block;
+        }
+        .image-scroller {
+            width: 100%;
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 0.25rem;
+        }
+        .image-scroller img {
+            flex: 0 0 100%;
+            width: 100%;
+            min-height: 280px;
+            object-fit: contain;
+            scroll-snap-align: start;
+            border: 0;
+            display: block;
+            background: #fff;
+        }
+        .media-footer {
+            border-top: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .media-footer a {
+            font-size: 0.88rem;
+            color: #0f62fe;
             text-decoration: none;
         }
-        .work-link:hover { text-decoration: underline; }
-        .work-link::after { content: ' →'; }
-        .empty {
-            color: #999;
-            text-align: center;
-            padding: 3rem 1rem;
+        .media-footer a:hover { text-decoration: underline; }
+        .prd-summary {
+            display: block;
+            width: 100%;
+            min-height: 280px;
+            text-align: left;
+            color: var(--text);
+            background: #fff;
+            padding: 0.9rem;
+            border: 0;
+        }
+        .prd-summary .item {
+            margin-bottom: 0.65rem;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+        .prd-summary .item:last-child {
+            margin-bottom: 0;
+        }
+        .prd-summary .item strong {
+            font-weight: 600;
+            color: var(--text);
+            margin-right: 0.2rem;
+        }
+        .tips {
+            margin-top: 1rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+            border-left: 3px solid var(--border);
+            padding-left: 0.75rem;
+        }
+        @media (max-width: 780px) {
+            .project-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <a href="index.html" class="back">← 返回首页</a>
+    <div class="container">
+        <a href="index.html" class="back">← 返回首页</a>
+        <h1>作品集</h1>
 
-    <h1>作品集</h1>
-    <p class="intro">
-        支持 PDF、图片、视频。可将文件上传到<strong>飞书文档/飞书云空间</strong>，在飞书中生成分享链接后，把链接填到本页（编辑 portfolio.html 里对应条目的 <code>href</code>）；访客点击即可在新标签页打开查看。
-    </p>
-
-    <ul class="work-list">
-        <!-- 新增作品：复制下面任意一个 <li>...</li>，修改标题、类型和 href 链接。
-             链接可填：飞书文档/云盘分享链接、或任意 PDF/图片/视频的可访问 URL -->
-        <li class="work-item">
-            <div class="work-title">我的第一个作品（示例）</div>
-            <div class="work-meta">
-                <span class="work-type pdf">PDF</span>
+        <section class="project">
+            <div class="project-header">
+                <div class="project-title">NoteUrWorld</div>
+                <div class="project-tags">
+                    <span class="tag">图片</span>
+                    <span class="tag">PRD</span>
+                </div>
             </div>
-            <a href="#" target="_blank" rel="noopener" class="work-link">打开链接</a>
-        </li>
-        <!-- 图片示例：<li class="work-item">...<span class="work-type img">图片</span>...<a href="你的飞书图片链接">...</a></li> -->
-        <!-- 视频示例：<li class="work-item">...<span class="work-type video">视频</span>...<a href="你的飞书视频链接">...</a></li> -->
-    </ul>
+            <div class="project-grid">
+                <article class="media-card">
+                    <div class="media-title">项目图片（左右滑动查看更多）</div>
+                    <div class="media-body">
+                        <div class="image-scroller">
+                            <img src="assets/portfolio/NoteUrWorld-image-1.png" alt="NoteUrWorld 项目图片 1" onerror="this.replaceWith(document.createTextNode('未找到图片：assets/portfolio/NoteUrWorld-image-1.png'));">
+                            <img src="assets/portfolio/NoteUrWorld-image-2.png" alt="NoteUrWorld 项目图片 2" onerror="this.remove()">
+                            <img src="assets/portfolio/NoteUrWorld-image-3.png" alt="NoteUrWorld 项目图片 3" onerror="this.remove()">
+                        </div>
+                    </div>
+                </article>
+                <article class="media-card">
+                    <div class="media-title">PRD 重点内容（可直接编辑）</div>
+                    <div class="media-body">
+                        <div class="prd-summary">
+                            <p class="item"><strong>背景问题：</strong>用户以往分散的历史文档无法沉淀成“可复用写作能力”，导致重复写作成本高；传统 AI 生成仅靠一次 prompt，输出稳定性不足，难以维持特定场景下的写作风格一致性。</p>
+                            <p class="item"><strong>目标用户：</strong>学生（实验报告/课程论文）、教师/研究者（学术写作）、市场公关运营人员（品牌文案/项目汇报）、企业文员/项目经理（标准化周报/方案）、内容创作者（多平台风格统一）。核心场景：沉淀某类写作风格、持续迭代模板、按指定风格生成新文章、从历史文档抽取例句。</p>
+                            <p class="item"><strong>核心功能：</strong>① 分类管理 + 历史文档上传，自动学习写作风格与结构；② 系统模板自动生成与持续更新，支持人工编辑与 AI 协同修改；③ 对话式文章生成，支持“系统模板 + 示例文档 + 写作模板 + 写作需求”组合生成；④ 例句库管理，支持框选例句并标记复用方式（直接复用/改写复用/借用句式）。</p>
+                            <p class="item"><strong>关键指标：</strong>模板生成采纳率、文章生成满意度、单分类历史文档上传数、7 日活跃用户留存率、生成任务完成率、模板迭代次数。</p>
+                            <p class="item"><strong>结果复盘：</strong>已实现：分类管理、自动学习更新系统模板、模板编辑页、例句库、对话式生成、示例文档选择、写作模板上传与使用、AI 状态检测。待完善：服务端流式生成、复杂 PDF 高质量解析、模板版本 diff 合并确认、导出 docx 正式文档、多用户协作与权限系统。下一步迭代方向：增强模板管理能力、支持更多文档格式、支持多篇示例文档联合生成、支持团队共享模板和分类。</p>
+                        </div>
+                    </div>
+                    <div class="media-footer">
+                        <a href="assets/prd/NoteUrWorld.pdf" target="_blank" rel="noopener">在新窗口打开 PRD</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="project">
+            <div class="project-header">
+                <div class="project-title">WeDance</div>
+                <div class="project-tags">
+                    <span class="tag">图片</span>
+                    <span class="tag">PRD</span>
+                </div>
+            </div>
+            <div class="project-grid">
+                <article class="media-card">
+                    <div class="media-title">项目图片（左右滑动查看更多）</div>
+                    <div class="media-body">
+                        <div class="image-scroller">
+                            <img src="assets/portfolio/WeDance-image-1.png" alt="WeDance 项目图片 1" onerror="this.replaceWith(document.createTextNode('未找到图片：assets/portfolio/WeDance-image-1.png'));">
+                            <img src="assets/portfolio/WeDance-image-2.png" alt="WeDance 项目图片 2" onerror="this.remove()">
+                            <img src="assets/portfolio/WeDance-image-3.png" alt="WeDance 项目图片 3" onerror="this.remove()">
+                        </div>
+                    </div>
+                </article>
+                <article class="media-card">
+                    <div class="media-title">PRD 重点内容（可直接编辑）</div>
+                    <div class="media-body">
+                        <div class="prd-summary">
+                            <p class="item"><strong>背景问题：</strong>随舞活动参与者服装闲置率高、购买成本高；现有交易平台（如闲鱼）缺乏垂直场景支持，租赁流程不透明，押金/租期等关键信息无标准化确认；交易纠纷无记录追溯，买卖双方缺乏信用保障机制。</p>
+                            <p class="item"><strong>目标用户：</strong>随舞活动爱好者（需要特定歌手/风格演出服装）、二次元文化参与者、校园舞蹈社团成员。核心场景：活动前短期租赁服装降低成本、活动后闲置服装出租变现、租赁过程中需要状态跟踪和信用保障。</p>
+                            <p class="item"><strong>核心功能：</strong>① 服装租赁发布与搜索（含押金/租期/交易方式设置）；② 交易状态全流程跟踪（待确认→已支付→已出租→待归还→押金归还）；③ 平台内消息沟通（仅交易关联双方，支持凭证上传）；④ 双向信用评分与投诉系统（低分用户限制发布权限）。</p>
+                            <p class="item"><strong>关键指标：</strong>租赁订单转化率、7日活跃用户留存率、交易完成率、用户平均评分、投诉处理及时率、单用户复租率、待归还订单履约率。</p>
+                            <p class="item"><strong>结果复盘：</strong>【当前为原型开发阶段】已完成：PRD定稿、数据库结构设计、交易状态机设计、风险保障规则制定、微信小程序前端页面。待开发：云开发后端逻辑、消息系统、管理员控制台。下一步迭代方向：接入内容安全审核API、优化押金纠纷处理流程、支持多城市随舞活动扩展、增加服装验货拍照存证功能。</p>
+                        </div>
+                    </div>
+                    <div class="media-footer">
+                        <a href="assets/prd/WeDance.pdf" target="_blank" rel="noopener">在新窗口打开 PRD</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="project" hidden>
+            <div class="project-header">
+                <div class="project-title">SymMap</div>
+                <div class="project-tags">
+                    <span class="tag">图片</span>
+                </div>
+            </div>
+            <div class="project-grid">
+                <article class="media-card">
+                    <div class="media-title">项目图片（左右滑动查看更多）</div>
+                    <div class="media-body">
+                        <div class="image-scroller">
+                            <img src="assets/portfolio/SymMap-image-1.png" alt="SymMap 项目图片 1" onerror="this.replaceWith(document.createTextNode('未找到图片：assets/portfolio/SymMap-image-1.png'));">
+                            <img src="assets/portfolio/SymMap-image-2.png" alt="SymMap 项目图片 2" onerror="this.remove()">
+                            <img src="assets/portfolio/SymMap-image-3.png" alt="SymMap 项目图片 3" onerror="this.remove()">
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </div>
 </body>
 </html>
