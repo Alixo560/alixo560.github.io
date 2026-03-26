@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="new_icon.png" type="image/png">
+    <title>个人简历 | 黄悦琪</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --text: #0a0a0a;
+            --text-muted: #525252;
+            --bg: #fafafa;
+            --bg-card: #ffffff;
+            --border: #e5e5e5;
+            --line: #171717;
+            --transition: 0.2s ease-out;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
+
+        .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+        .back {
+            display: inline-block;
+            margin: 2rem 0 0;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition);
+            cursor: pointer;
+        }
+        .back:hover { color: var(--text); text-decoration: underline; }
+        .back:focus-visible {
+            outline: 2px solid var(--line);
+            outline-offset: 4px;
+        }
+
+        .header {
+            padding: 48px 0 40px;
+            border-bottom: 2px solid var(--line);
+            margin-bottom: 48px;
+        }
+        .header h1 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .target-role {
+            display: inline-block;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--text);
+            padding: 6px 14px;
+            border: 1px solid var(--line);
+            background: var(--bg-card);
+            margin-bottom: 18px;
+        }
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            transition: box-shadow var(--transition), border-color var(--transition);
+            cursor: pointer;
+        }
+        .contact-links a:hover {
+            border-color: var(--text-muted);
+            box-shadow: var(--shadow);
+        }
+        .contact-links a:focus-visible {
+            outline: 2px solid var(--line);
+            outline-offset: 2px;
+        }
+
+        .section { margin-bottom: 48px; }
+        .section-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 24px;
+            padding-left: 14px;
+            border-left: 2px solid var(--line);
+            color: var(--text);
+        }
+
+        .edu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--bg-card);
+            padding: 20px 22px;
+            border-left: 2px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+        .edu-row .date { color: var(--text-muted); font-size: 0.9rem; white-space: nowrap; }
+
+        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
+            cursor: default;
+        }
+        .skill-tag:hover {
+            background: var(--text);
+            color: var(--bg-card);
+            border-color: var(--text);
+        }
+
+        .experience-cards { display: flex; flex-direction: column; gap: 20px; }
+        .card {
+            background: var(--bg-card);
+            padding: 26px 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--line);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--text-muted);
+        }
+        .card:hover::before { opacity: 0.5; }
+        @media (prefers-reduced-motion: no-preference) {
+            .card:hover { transform: translateY(-2px); }
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card-title {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--text);
+        }
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            border-radius: 16px;
+        }
+        .card-lede {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.65;
+        }
+        .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+        .card ul { padding-left: 22px; margin-top: 6px; }
+        .card li { margin-bottom: 10px; font-size: 0.95rem; color: var(--text); }
+        .card li strong { font-weight: 600; }
+        .highlight-num { font-weight: 600; color: var(--text); }
+
+        /* 其他信息：白底 JPG 用 multiply “溶掉”白底，与页面背景一致呈透明感 */
+        .extra-block {
+            background: var(--bg-card);
+            padding: 24px 22px;
+            border-left: 2px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+        .extra-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 1.25rem;
+        }
+        .extra-row:last-child { margin-bottom: 0; }
+        .icon-wrap {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .icon-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            display: block;
+        }
+        .extra-row .text {
+            font-size: 0.95rem;
+            padding-top: 4px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .extra-row .text strong {
+            font-weight: 600;
+            margin-right: 0.25em;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin: 64px 0 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        footer .motto-footer {
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: var(--text);
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.9rem; }
+            .card { padding: 20px 18px; }
+            .card-header { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back">← 返回首页</a>
+
+        <header class="header">
+            <h1>黄悦琪</h1>
+            <p class="tagline">中山大学 · 计算机科学与技术（人工智能方向）｜广州</p>
+            <p class="target-role">求职意向：AI 产品经理实习生</p>
+            <div class="contact-links">
+                <a href="mailto:huangyq295@mail2.sysu.edu.cn" aria-label="发送邮件">
+                    <i data-lucide="mail" size="18" aria-hidden="true"></i> Email
+                </a>
+                <a href="tel:13533612505" aria-label="拨打电话">
+                    <i data-lucide="phone" size="18" aria-hidden="true"></i> Phone
+                </a>
+            </div>
+        </header>
+
+        <section class="section" aria-labelledby="edu-title">
+            <h2 id="edu-title" class="section-title">教育背景</h2>
+            <div class="edu-row">
+                <span>中山大学｜计算机科学与技术（人工智能方向）本科</span>
+                <span class="date">2023.09 - 2027.06</span>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="skills-title">
+            <h2 id="skills-title" class="section-title">专业技能</h2>
+            <div class="skills">
+                <span class="skill-tag">Prompt工程·Few-Shot/CoT</span>
+                <span class="skill-tag">工作流搭建</span>
+                <span class="skill-tag">多模态交互设计</span>
+                <span class="skill-tag">AIGC工具</span>
+                <span class="skill-tag">需求调研与用户洞察</span>
+                <span class="skill-tag">PRD文档</span>
+                <span class="skill-tag">墨刀 / Figma</span>
+                <span class="skill-tag">机器学习·深度学习基础</span>
+                <span class="skill-tag">Python / SQL</span>
+                <span class="skill-tag">Excel / PPT / Canva</span>
+                <span class="skill-tag">Cursor / Trae</span>
+                <span class="skill-tag">主流大模型应用</span>
+                <span class="skill-tag">英语六级（CET-6）</span>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="work-title">
+            <h2 id="work-title" class="section-title">工作经历</h2>
+            <div class="experience-cards">
+                <article class="card">
+                    <div class="card-header">
+                        <div class="card-title">直觉向量科技｜AI教育产品经理实习生</div>
+                        <div class="card-date">2024.07 - 2024.10</div>
+                    </div>
+                    <p class="card-lede">针对人工出题效率低、成本高的痛点，设计并落地大模型自动化题目生成流程。</p>
+                    <ul>
+                        <li><strong>降本增效：</strong>运用 Few-Shot 与思维链（CoT）优化 Prompt，显著降低大模型幻觉，将题目生成自动化率从 <span class="highlight-num">20%</span> 提升至 <span class="highlight-num">80%</span>，单题生成效率提升 4 倍。</li>
+                        <li><strong>工具赋能：</strong>配合研发团队设计并落地可运行网页管理后台，实现自动化工作流的可视化配置，提升运营效率。</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="proj-title">
+            <h2 id="proj-title" class="section-title">项目经历</h2>
+            <div class="experience-cards">
+                <article class="card">
+                    <div class="card-header">
+                        <div class="card-title">AI+医疗预问诊系统｜项目核心成员</div>
+                        <div class="card-date">2025.12 － 至今</div>
+                    </div>
+                    <div class="icon-text">
+                        <i data-lucide="monitor" size="18" aria-hidden="true"></i>
+                        <span>多模态交互与体验优化</span>
+                    </div>
+                    <p class="card-lede">针对线上问诊中患者描述模糊、分诊不准的痛点，设计多模态交互与体验优化方案。</p>
+                    <ul>
+                        <li><strong>需求洞察：</strong>通过患者访谈发现 60% 用户因文字描述门槛高放弃线上问诊，基于此决策落地语音+图片双模态输入方案，降低用户操作门槛。</li>
+                        <li><strong>方案设计：</strong>针对疼痛评级主观性强的痛点，为疼痛评级加入具象化提示，建立标准化评估体系，预期提升分诊一致性 25% 以上。</li>
+                        <li><strong>迭代验证：</strong>设计 A/B 测试框架，以用户问诊完成率、医生评估时长为核心验证指标，为产品后续迭代提供数据决策。</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <div class="card-title">P2P表演服装租借小程序｜项目负责人</div>
+                        <div class="card-date">2026.02 － 至今</div>
+                    </div>
+                    <div class="icon-text">
+                        <i data-lucide="smartphone" size="18" aria-hidden="true"></i>
+                        <span>产品设计与 MVP 验证</span>
+                    </div>
+                    <p class="card-lede">针对表演服装闲置、购买麻烦的痛点，发起服装共享租赁平台的产品设计与 MVP 验证。</p>
+                    <ul>
+                        <li><strong>需求验证：</strong>基于自身用户体感，访谈 20+ 目标用户，验证痛点普遍性，输出双角色用户画像与需求优先级矩阵，明确 MVP 版本核心边界。</li>
+                        <li><strong>PRD撰写：</strong>主导全流程 PRD 创作，拆解核心功能模块，梳理 10+ 异常场景边界处理规则。</li>
+                        <li><strong>原型落地：</strong>使用墨刀完成核心流程低保真原型，组织需求评审对齐开发预期。</li>
+                        <li><strong>技术提效：</strong>采用快速原型开发模式，通过自然语言指令驱动全栈框架搭建，1 周内跑通核心业务主流程。</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="extra-title">
+            <h2 id="extra-title" class="section-title">其他信息</h2>
+            <div class="extra-block">
+                <div class="extra-row">
+                    <span class="icon-wrap">
+                        <img src="assets/resume-icons/intp.jpg" alt="INTP" width="56" height="56" decoding="async">
+                    </span>
+                    <p class="text"><strong>MBTI：</strong>INTP</p>
+                </div>
+                <div class="extra-row">
+                    <span class="icon-wrap">
+                        <img src="assets/resume-icons/streetdance.jpg" alt="街舞" width="56" height="56" decoding="async">
+                    </span>
+                    <p class="text"><strong>兴趣爱好：</strong>街舞（曾参加第十五届全国运动会开幕式中的街舞表演节目）</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 黄悦琪 · 个人简历</p>
+            <p class="motto-footer">Carpe Diem</p>
+        </footer>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
